@@ -4,7 +4,7 @@ Open-weight model for image → coordinates — trained on a single 22GB 2080 Ti
 
 <sub>*close behind Pinpoint on OSV-5M… stay tuned :)</sub>
 
-**Weights & Index:** [huggingface.co/tennisb/guessrAI-1](https://huggingface.co/tennisb/guessrAI-1) · **Live Demo:** [huggingface.co/spaces/tennisb/guessrAI-1](https://huggingface.co/spaces/tennisb/guessrAI-1)
+**Weights & Index:** [huggingface.co/tennisb/guessrAI-1](https://huggingface.co/tennisb/guessrAI-1)
 
 ---
 
