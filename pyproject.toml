@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guessrai"
+version = "1.0.0"
+description = "Open-weight single-image worldwide geolocation model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.45.0",
+    "huggingface_hub>=0.24.0",
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+    "faiss-cpu>=1.8.0",
+    "lightgbm>=4.0.0",
+    "catboost>=1.2.0",
+]
+
+[project.scripts]
+guessrai = "guessrai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["guessrai*"]
