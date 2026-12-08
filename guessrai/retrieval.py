@@ -123,13 +123,14 @@ class CompactFAISSGallery:
         self.landcover_id = np.load(meta_dir / "landcover_id.npy", mmap_mode="r")
         self.cand_aux = np.load(meta_dir / "cand_aux.npy", mmap_mode="r")
 
-        self.idx_ph = faiss.read_index(str(self.index_dir / "zimg_ph.faiss"))
-        self.idx_gsv = faiss.read_index(str(self.index_dir / "zimg_gsv.faiss"))
-        self.idx_osv = faiss.read_index(str(self.index_dir / "zimg_osv.faiss"))
-        self.idx_inat = faiss.read_index(str(self.index_dir / "zimg_inat.faiss"))
-        self.idx_gps = faiss.read_index(str(self.index_dir / "zgps.faiss"))
-        self.idx_raw = faiss.read_index(str(self.index_dir / "raw_vis.faiss"))
-        self.idx_dino = faiss.read_index(str(self.index_dir / "raw_dino.faiss"))
+        flags = faiss.IO_FLAG_MMAP | faiss.IO_FLAG_READ_ONLY
+        self.idx_ph = faiss.read_index(str(self.index_dir / "zimg_ph.faiss"), flags)
+        self.idx_gsv = faiss.read_index(str(self.index_dir / "zimg_gsv.faiss"), flags)
+        self.idx_osv = faiss.read_index(str(self.index_dir / "zimg_osv.faiss"), flags)
+        self.idx_inat = faiss.read_index(str(self.index_dir / "zimg_inat.faiss"), flags)
+        self.idx_gps = faiss.read_index(str(self.index_dir / "zgps.faiss"), flags)
+        self.idx_raw = faiss.read_index(str(self.index_dir / "raw_vis.faiss"), flags)
+        self.idx_dino = faiss.read_index(str(self.index_dir / "raw_dino.faiss"), flags)
 
         for ix in (
             self.idx_ph, self.idx_gsv, self.idx_osv, self.idx_inat,
